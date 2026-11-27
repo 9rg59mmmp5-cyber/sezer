@@ -1,0 +1,110 @@
+{
+  "contact": {
+    "phone": "0542 429 00 78",
+    "whatsapp": "0536 310 51 34",
+    "whatsappMessage": "Merhaba Sezer Ünlü Medya, çekim tarihleri ve fiyatlar hakkında bilgi almak istiyorum.",
+    "instagram": "sezerunlumedya",
+    "email": "",
+    "addressLine1": "Yeni Mahalle, Adnan Menderes Bulvarı",
+    "addressLine2": "Ana İş Merkezi Kat: 1 No: 31",
+    "city": "Safranbolu / Karabük",
+    "mapLat": "",
+    "mapLng": ""
+  },
+  "hero": {
+    "eyebrow": "Düğün · Nişan · Plato & Dış Çekim",
+    "slogan": "Sizin Hikâyeniz",
+    "title": "En özel gününüz, *ömür boyu saklanacak* karelerde.",
+    "text": "Kendimize ait konsept platomuzda ve Türkiye’nin her yerinde, sizin istediğiniz mekânda çekiminizi gerçekleştiriyoruz.",
+    "buttonPrimary": "Çalışmalarımızı görün",
+    "buttonWhatsapp": "Tarihinizi sorun",
+    "desktopPhoto": "plato-ruzgar-degirmeni",
+    "mobilePhoto": "plato-antik-salon"
+  },
+  "portfolio": {
+    "eyebrow": "Portfolyo",
+    "title": "Her kare, *sizin hikâyeniz*",
+    "text": "Gerçek çiftlerimizden seçtiğimiz kareler. Büyük boyutta incelemek için fotoğrafa dokunun."
+  },
+  "band": {
+    "script": "Sizin Hikâyeniz",
+    "text": "Her çiftin bir hikâyesi var. Biz onu, yıllar sonra da aynı heyecanla bakacağınız karelere dönüştürüyoruz.",
+    "button": "Tarihinizi ayırtın",
+    "photo": "jeep-gun-batimi"
+  },
+  "services": {
+    "eyebrow": "Hizmetler",
+    "title": "Size özel, *sade ve zamansız* çekimler",
+    "items": [
+      {
+        "title": "Düğün Çekimi",
+        "text": "Hazırlıktan son dansa kadar gününüzün duygusunu doğal ve zamansız karelerle anlatıyoruz.",
+        "photo": "kirmizi-perde-buket"
+      },
+      {
+        "title": "Nişan & Söz",
+        "text": "Aileyle, dostlarla paylaşılan o ilk heyecanı samimi ve sıcak bir dille kayda geçiriyoruz.",
+        "photo": "jeep-tarla"
+      },
+      {
+        "title": "Plato & Dış Çekim",
+        "text": "Kendimize ait konsept platomuzda ya da Türkiye’nin her yerinde, istediğiniz mekânda çekim yapıyoruz.",
+        "photo": "gol-kayik"
+      }
+    ]
+  },
+  "process": {
+    "eyebrow": "Süreç",
+    "title": "Dört adımda *sorunsuz* bir çekim",
+    "items": [
+      { "title": "Tanışalım", "text": "WhatsApp veya telefonla tarihinizi ve hayalinizdeki çekimi konuşalım." },
+      { "title": "Planlayalım", "text": "Mekân, konsept ve saat planını birlikte netleştirip tarihinizi ayıralım." },
+      { "title": "Çekim günü", "text": "Rahat, yönlendirmeli ve keyifli bir çekimle anları doğal hâliyle yakalayalım." },
+      { "title": "Teslim", "text": "Tek tek seçilip renk düzenlemesi yapılmış fotoğraflarınızı teslim edelim." }
+    ]
+  },
+  "contactSection": {
+    "eyebrow": "İletişim & Ulaşım",
+    "title": "Sizin hikâyenizi *birlikte yazalım*",
+    "text": "Müsaitlik ve fiyat bilgisi için bize ulaşın; en kısa sürede dönüş yapalım.",
+    "directionsTitle": "Ofisimiz",
+    "formTitle": "Hızlı bilgi formu",
+    "formText": "Formu doldurun, mesajınız hazır şekilde WhatsApp’ta açılsın."
+  },
+  "faq": {
+    "eyebrow": "Sık sorulanlar",
+    "title": "Merak edilenler",
+    "items": [
+      {
+        "q": "Fiyatlarınızı nasıl öğrenebilirim?",
+        "a": "Fiyatlar çekim türüne, süreye ve tarihe göre değişiyor. WhatsApp’tan tarihinizi ve çekim türünü yazmanız yeterli; size özel bilgiyi hızlıca iletiyoruz."
+      },
+      {
+        "q": "Randevu nasıl alınır?",
+        "a": "Sayfadaki bilgi formunu doldurabilir, WhatsApp’tan yazabilir ya da doğrudan arayabilirsiniz. Tarih ve detaylar netleşince gününüz sizin adınıza ayrılır."
+      },
+      {
+        "q": "Hangi mekânlarda çekim yapıyorsunuz?",
+        "a": "Kendimize ait konsept platomuzda ve sizin istediğiniz Türkiye’nin her yerinde çekiminizi gerçekleştiriyoruz."
+      },
+      {
+        "q": "Ofisinize gelerek görüşebilir miyiz?",
+        "a": "Elbette. Gelmeden önce kısa bir arama veya mesajla haber vermeniz yeterli; örnek albümleri birlikte inceleyebiliriz."
+      }
+    ]
+  },
+  "instagram": {
+    "title": "Yeni çekimler, kamera arkası ve hikâyeler için",
+    "button": "Instagram’da takip edin"
+  },
+  "footer": {
+    "slogan": "Sizin Hikâyeniz",
+    "copyright": "Tüm fotoğrafların hakları saklıdır."
+  },
+  "seo": {
+    "title": "Sezer Ünlü Medya | Düğün, Nişan ve Dış Çekim Fotoğrafçısı · Safranbolu, Karabük",
+    "description": "Sezer Ünlü Medya: Safranbolu ve Karabük’te düğün, nişan, söz, plato ve dış çekim fotoğrafçılığı. Kendi konsept platomuzda ve Türkiye’nin her yerinde çekim. Tarih ve fiyat için hemen ulaşın.",
+    "keywords": "safranbolu düğün fotoğrafçısı, karabük düğün fotoğrafçısı, safranbolu dış çekim, karabük nişan fotoğrafçısı, düğün fotoğrafçısı, konsept plato, dış çekim platosu, sezer ünlü medya",
+    "googleVerification": ""
+  }
+}

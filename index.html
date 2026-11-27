@@ -3,47 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Sizin Hikâyeniz · Sezer Ünlü Medya — Düğün, Nişan & Plato Fotoğrafçılığı | Safranbolu / Karabük</title>
-    <meta
-      name="description"
-      content="Sezer Ünlü Medya: Safranbolu ve Karabük’te profesyonel düğün, nişan, plato ve dış çekim fotoğrafçılığı. Portfolyoyu inceleyin, tarih ve fiyat için WhatsApp’tan yazın: 0536 310 51 34."
-    />
     <meta name="theme-color" content="#14120f" />
     <meta name="format-detection" content="telephone=no" />
 
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="tr_TR" />
-    <meta property="og:site_name" content="Sezer Ünlü Medya" />
-    <meta property="og:title" content="Sizin Hikâyeniz · Sezer Ünlü Medya — Düğün, Nişan & Plato Fotoğrafçılığı" />
-    <meta
-      property="og:description"
-      content="Safranbolu / Karabük’te düğün, nişan ve plato çekimleri. Portfolyo, iletişim ve yol tarifi."
-    />
-    <meta property="og:image" content="/og-image.jpg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />
+    <!-- Başlık, açıklama, Open Graph, yapılandırılmış veri: derleme sırasında seo/seo.mjs tarafından eklenir -->
+    <!--seo-head-->
 
-    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-
-    <!-- İlk ekran görselini erken yükle (LCP) -->
-    <link
-      rel="preload"
-      as="image"
-      type="image/webp"
-      media="(orientation: landscape)"
-      imagesrcset="/photos/plato-ruzgar-degirmeni-1080.webp 1080w, /photos/plato-ruzgar-degirmeni-1600.webp 1600w, /photos/plato-ruzgar-degirmeni-2400.webp 2400w"
-      imagesizes="100vw"
-    />
-    <link
-      rel="preload"
-      as="image"
-      type="image/webp"
-      media="(orientation: portrait)"
-      imagesrcset="/photos/plato-antik-salon-640.webp 640w, /photos/plato-antik-salon-1080.webp 1080w, /photos/plato-antik-salon-1600.webp 1600w"
-      imagesizes="100vw"
-    />
+    <link rel="manifest" href="/site.webmanifest" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -52,34 +21,21 @@
       rel="stylesheet"
     />
 
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "ProfessionalService",
-        "name": "Sezer Ünlü Medya",
-        "description": "Sizin Hikâyeniz — düğün, nişan, plato ve dış çekim fotoğrafçılığı",
-        "slogan": "Sizin Hikâyeniz",
-        "telephone": "+90 536 310 51 34",
-        "image": "/og-image.jpg",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Yeni Mahalle, Adnan Menderes Bulvarı, Ana İş Merkezi Kat: 1 No: 31",
-          "addressLocality": "Safranbolu",
-          "addressRegion": "Karabük",
-          "addressCountry": "TR"
-        },
-        "sameAs": ["https://www.instagram.com/sezerunlumedya/"]
-      }
-    </script>
+    <style>
+      /* JavaScript yüklenene kadar görünen sade ekran (arama motorları bu içeriği okur) */
+      html, body { margin: 0; background: #14120f; }
+      .seo-static { min-height: 100vh; box-sizing: border-box; padding: 18vh 24px 48px; max-width: 760px; margin: 0 auto;
+        color: rgba(255,255,255,.78); font: 16px/1.6 Jost, system-ui, sans-serif; text-align: center; }
+      .seo-static img { height: 64px; width: auto; margin: 0 auto 28px; display: block; }
+      .seo-static h1 { font: 400 40px/1.1 'Great Vibes', cursive; color: #f3e2b3; margin: 0 0 16px; }
+      .seo-static h2 { font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: #d4b44a; margin: 40px 0 10px; }
+      .seo-static ul, .seo-static dl { list-style: none; padding: 0; }
+      .seo-static a { color: #fff; }
+      .seo-static address { font-style: normal; }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
-    <noscript>
-      <p style="padding: 24px; font-family: sans-serif">
-        Sezer Ünlü Medya — Telefon / WhatsApp: <a href="tel:+905363105134">0536 310 51 34</a> · Instagram:
-        <a href="https://www.instagram.com/sezerunlumedya/">@sezerunlumedya</a>
-      </p>
-    </noscript>
+    <div id="root"><!--seo-body--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

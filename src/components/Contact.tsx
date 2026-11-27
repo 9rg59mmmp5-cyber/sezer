@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
-import { CONTACT, MAPS, NAV_APPS, whatsappUrl } from '../data/site';
-import { ArrowRight, CheckIcon, CopyIcon, InstagramIcon, NavIcon, PhoneIcon, PinIcon, WhatsAppIcon } from './Icons';
+import { CONTACT, CONTENT, MAPS, NAV_APPS, nativeNavUrl, whatsappUrl } from '../data/site';
+import { CheckIcon, CopyIcon, InstagramIcon, NavIcon, PhoneIcon, PinIcon, WhatsAppIcon } from './Icons';
+import Rich from './Rich';
 
 const TYPES = ['Düğün', 'Nişan / Söz', 'Plato çekimi', 'Dış çekim', 'Diğer'];
 
@@ -10,14 +11,15 @@ function formatPhone(raw: string) {
   return parts.length ? `0${parts.join(' ')}` : '';
 }
 
+/** Modal içinde kullanılan kısa iletişim düğmeleri */
 export function ContactActions({ compact = false, onNavigate }: { compact?: boolean; onNavigate?: () => void }) {
   return (
     <div className={`actions ${compact ? 'actions--compact' : ''}`}>
       <a className="action action--whatsapp" href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
         <WhatsAppIcon size={22} />
         <span>
-          <strong>WhatsApp’tan yazın</strong>
-          <small>En hızlı dönüş</small>
+          <strong>WhatsApp</strong>
+          <small className="tabular">{CONTACT.whatsappDisplay}</small>
         </span>
       </a>
       <a className="action action--phone" href={CONTACT.phoneHref}>
@@ -30,15 +32,15 @@ export function ContactActions({ compact = false, onNavigate }: { compact?: bool
       <a className="action action--insta" href={CONTACT.instagramDmUrl} target="_blank" rel="noopener noreferrer">
         <InstagramIcon size={22} />
         <span>
-          <strong>Instagram DM</strong>
+          <strong>Instagram</strong>
           <small>{CONTACT.instagramHandle}</small>
         </span>
       </a>
       <a className="action action--map" href="#yol-tarifi" onClick={onNavigate}>
         <NavIcon size={22} />
         <span>
-          <strong>Yol tarifi alın</strong>
-          <small>Adım adım tarif</small>
+          <strong>Konum</strong>
+          <small>Yol tarifi</small>
         </span>
       </a>
     </div>
@@ -46,6 +48,7 @@ export function ContactActions({ compact = false, onNavigate }: { compact?: bool
 }
 
 function InquiryForm() {
+  const t = CONTENT.contactSection;
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [date, setDate] = useState('');
@@ -60,7 +63,9 @@ function InquiryForm() {
     if (name.trim().length < 2) return setError('Lütfen adınızı yazın.');
     if (phone.replace(/\D/g, '').length < 10) return setError('Lütfen geçerli bir telefon numarası yazın.');
     setError('');
-    const tarih = date ? new Date(date + 'T12:00').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }) : 'Henüz belli değil';
+    const tarih = date
+      ? new Date(date + 'T12:00').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })
+      : 'Henüz belli değil';
     const msg = [
       'Merhaba Sezer Ünlü Medya, web sitenizden yazıyorum.',
       '',
@@ -68,19 +73,17 @@ function InquiryForm() {
       `• Telefon: ${phone}`,
       `• Çekim türü: ${type}`,
       `• Tarih: ${tarih}`,
-      note.trim() ? `• Not: ${note.trim()}` : '',
+      ...(note.trim() ? [`• Not: ${note.trim()}`] : []),
       '',
       'Müsaitlik ve fiyat bilgisi alabilir miyim?',
-    ]
-      .filter((l, i, a) => l !== '' || a[i - 1] !== '')
-      .join('\n');
+    ].join('\n');
     window.open(whatsappUrl(msg), '_blank', 'noopener');
   };
 
   return (
     <form className="form" onSubmit={submit} noValidate>
-      <h3 className="form__title">Hızlı bilgi formu</h3>
-      <p className="form__hint">Formu doldurun, mesajınız hazır şekilde WhatsApp’ta açılsın.</p>
+      <h3 className="form__title">{t.formTitle}</h3>
+      <p className="form__hint">{t.formText}</p>
       <div className="form__grid">
         <label>
           <span>Ad soyad</span>
@@ -100,8 +103,8 @@ function InquiryForm() {
         <label>
           <span>Çekim türü</span>
           <select value={type} onChange={(e) => setType(e.target.value)}>
-            {TYPES.map((t) => (
-              <option key={t}>{t}</option>
+            {TYPES.map((x) => (
+              <option key={x}>{x}</option>
             ))}
           </select>
         </label>
@@ -133,97 +136,130 @@ function CopyAddress() {
     try {
       await navigator.clipboard.writeText(CONTACT.addressFull);
     } catch {
-      const t = document.createElement('textarea');
-      t.value = CONTACT.addressFull;
-      document.body.appendChild(t);
-      t.select();
+      const ta = document.createElement('textarea');
+      ta.value = CONTACT.addressFull;
+      document.body.appendChild(ta);
+      ta.select();
       document.execCommand('copy');
-      t.remove();
+      ta.remove();
     }
     setCopied(true);
-    window.setTimeout(() => setCopied(false), 2200);
+    window.setTimeout(() => setCopied(false), 2000);
   };
   return (
-    <button type="button" className="copy-btn" onClick={copy} aria-live="polite">
+    <button type="button" className="crow__btn" onClick={copy} aria-live="polite">
       {copied ? <CheckIcon size={16} /> : <CopyIcon size={16} />}
-      {copied ? 'Adres kopyalandı' : 'Adresi kopyala'}
+      {copied ? 'Kopyalandı' : 'Kopyala'}
     </button>
   );
 }
 
-function Directions() {
-  return (
-    <div id="yol-tarifi" className="directions reveal">
-      <div className="directions__info">
-        <h3 className="directions__title">Bize nasıl gelirsiniz?</h3>
-
-        <div className="directions__address">
-          <PinIcon size={22} />
-          <address>
-            {CONTACT.addressLines.map((l) => (
-              <span key={l}>{l}</span>
-            ))}
-          </address>
-        </div>
-        <CopyAddress />
-
-        <ol className="directions__steps">
-          <li>
-            <strong>Uygulamanızı seçin.</strong> Aşağıdaki düğmelerden telefonunuzda kullandığınız haritaya dokunun.
-          </li>
-          <li>
-            <strong>Hedef otomatik gelir.</strong> Uygulama açıldığında ofis adresimiz hedef olarak girilmiş olur.
-          </li>
-          <li>
-            <strong>“Başlat” / “Yola çık” düğmesine dokunun.</strong> Sesli navigasyon sizi kapıya kadar getirir.
-          </li>
-          <li>
-            <strong>Ana İş Merkezi’ne gelince</strong> 1. kata çıkın; 31 numaralı ofis bizim. Bulamazsanız{' '}
-            <a href={CONTACT.phoneHref}>{CONTACT.phoneDisplay}</a>’ü arayın.
-          </li>
-        </ol>
-
-        <div className="nav-apps">
-          {NAV_APPS.map((a) => (
-            <a key={a.id} className={`nav-app nav-app--${a.id}`} href={a.href} target="_blank" rel="noopener noreferrer">
-              <NavIcon size={20} />
-              <span>
-                <strong>{a.name}</strong>
-                <small>{a.hint}</small>
-              </span>
-              <ArrowRight size={18} className="nav-app__arrow" />
-            </a>
-          ))}
-        </div>
-      </div>
-
-      <div className="directions__map">
-        <iframe title="Sezer Ünlü Medya konumu" src={MAPS.embed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
-      </div>
-    </div>
-  );
-}
-
 export default function Contact() {
+  const t = CONTENT.contactSection;
   return (
     <section id="iletisim" className="section contact">
       <div className="container">
-        <div className="section-head section-head--light reveal">
-          <p className="eyebrow eyebrow--gold">İletişim &amp; Ulaşım</p>
+        <div className="section-head reveal">
+          <p className="eyebrow">{t.eyebrow}</p>
           <h2 className="section-title">
-            Sizin hikâyenizi <em>birlikte yazalım</em>
+            <Rich text={t.title} />
           </h2>
-          <p className="section-lead">Müsaitlik ve fiyat bilgisi için dilediğiniz kanaldan ulaşın; size en kısa sürede dönüş yapalım.</p>
+          <p className="section-lead">{t.text}</p>
         </div>
 
-        <a href={CONTACT.phoneHref} className="contact__phone reveal">
-          <PhoneIcon size={28} />
-          <span className="tabular">{CONTACT.phoneDisplay}</span>
-        </a>
+        <div className="contact__grid" id="yol-tarifi">
+          <div className="ccard reveal">
+            <div className="crow">
+              <span className="crow__icon">
+                <PhoneIcon size={20} />
+              </span>
+              <span className="crow__body">
+                <small>Telefon</small>
+                <a href={CONTACT.phoneHref} className="crow__value tabular">
+                  {CONTACT.phoneDisplay}
+                </a>
+              </span>
+              <a href={CONTACT.phoneHref} className="crow__btn crow__btn--dark">
+                Ara
+              </a>
+            </div>
+            <div className="crow">
+              <span className="crow__icon crow__icon--wa">
+                <WhatsAppIcon size={20} />
+              </span>
+              <span className="crow__body">
+                <small>WhatsApp</small>
+                <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="crow__value tabular">
+                  {CONTACT.whatsappDisplay}
+                </a>
+              </span>
+              <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="crow__btn crow__btn--wa">
+                Mesaj
+              </a>
+            </div>
+            <div className="crow">
+              <span className="crow__icon">
+                <InstagramIcon size={20} />
+              </span>
+              <span className="crow__body">
+                <small>Instagram</small>
+                <a href={CONTACT.instagramUrl} target="_blank" rel="noopener noreferrer" className="crow__value">
+                  {CONTACT.instagramHandle}
+                </a>
+              </span>
+              <a href={CONTACT.instagramUrl} target="_blank" rel="noopener noreferrer" className="crow__btn">
+                Takip et
+              </a>
+            </div>
+            <div className="crow crow--address">
+              <span className="crow__icon">
+                <PinIcon size={20} />
+              </span>
+              <span className="crow__body">
+                <small>{t.directionsTitle}</small>
+                <address className="crow__value crow__value--sm">
+                  {CONTACT.addressLines.map((l) => (
+                    <span key={l}>{l}</span>
+                  ))}
+                </address>
+              </span>
+              <CopyAddress />
+            </div>
 
-        <ContactActions />
+            <div className="routes">
+              <p className="routes__label">Yol tarifi al</p>
+              <div className="routes__list">
+                {NAV_APPS.map((a) => (
+                  <a key={a.id} href={a.href} target="_blank" rel="noopener noreferrer" className={`route route--${a.id}`}>
+                    {a.name}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
 
-        <Directions />
+          <div className="map reveal">
+            <iframe title="Sezer Ünlü Medya konumu" src={MAPS.embed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" tabIndex={-1} />
+            {/* Haritanın tamamı tıklanabilir: cihazdaki navigasyon uygulamasında açılır */}
+            <a
+              className="map__link"
+              href={MAPS.google}
+              onClick={(e) => {
+                e.preventDefault();
+                window.open(nativeNavUrl(), '_blank', 'noopener');
+              }}
+              aria-label="Sezer Ünlü Medya konumunu navigasyon uygulamasında aç"
+            >
+              <span className="map__pin">
+                <PinIcon size={18} />
+                <span>
+                  <strong>Sezer Ünlü Medya</strong>
+                  <small>Navigasyonda açmak için dokunun</small>
+                </span>
+              </span>
+            </a>
+          </div>
+        </div>
 
         <div className="contact__form reveal">
           <InquiryForm />

@@ -70,7 +70,7 @@ export function ContactPrompt({ open, onClose }: { open: boolean; onClose: () =>
   }, [open]);
 
   if (!open) return null;
-  const p = photoBySlug('gelin-sutun-buket');
+  const p = photoBySlug('gelin-sutun-buket', 2);
 
   return (
     <div className="modal" role="dialog" aria-modal="true" aria-labelledby="prompt-title" onClick={onClose}>
@@ -126,7 +126,7 @@ export function QuickBar({ onOpenPrompt }: { onOpenPrompt: () => void }) {
         </a>
         <a href="#yol-tarifi">
           <NavIcon size={20} />
-          <span>Yol tarifi</span>
+          <span>Konum</span>
         </a>
       </nav>
 

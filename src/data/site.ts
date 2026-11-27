@@ -1,135 +1,82 @@
-import type { Photo, PhotoCategory } from './types';
-import { PHOTOS } from './photos';
+import type { Photo } from './types';
+import contentJson from './content.json';
+import photosJson from './photos.json';
+
+/** Yönetim panelinden düzenlenen tüm yazılar (src/data/content.json) */
+export type Content = typeof contentJson;
+export const CONTENT: Content = contentJson;
+
+/** Yönetim panelinden yüklenen/sıralanan fotoğraflar (src/data/photos.json) — sıra = portfolyo sırası */
+export const PHOTOS: Photo[] = photosJson as Photo[];
+
+export const SITE_URL = 'https://sezerunlumedya.com';
 
 /* ------------------------------------------------------------------ */
-/*  İletişim bilgileri — tek yerden güncellenir                         */
+/*  İletişim                                                            */
 /* ------------------------------------------------------------------ */
+const digits = (s: string) => s.replace(/\D/g, '').replace(/^90(?=\d{10}$)/, '').replace(/^0/, '');
+const c = CONTENT.contact;
+const ig = c.instagram.replace(/^@/, '').trim();
+
 export const CONTACT = {
   brand: 'Sezer Ünlü Medya',
-  phoneDisplay: '0536 310 51 34',
-  phoneHref: 'tel:+905363105134',
-  whatsappNumber: '905363105134',
-  whatsappDefault:
-    'Merhaba Sezer Ünlü Medya, çekim tarihleri ve fiyatlar hakkında bilgi almak istiyorum.',
-  instagramHandle: '@sezerunlumedya',
-  instagramUrl: 'https://www.instagram.com/sezerunlumedya/',
-  instagramDmUrl: 'https://ig.me/m/sezerunlumedya',
-  addressLines: ['Yeni Mahalle, Adnan Menderes Bulvarı', 'Ana İş Merkezi Kat: 1 No: 31', 'Safranbolu / Karabük'],
-  addressFull:
-    'Yeni Mahalle, Adnan Menderes Bulvarı, Ana İş Merkezi Kat: 1 No: 31, Safranbolu / Karabük',
-  mapsQuery: 'Yeni Mahalle Adnan Menderes Bulvarı Ana İş Merkezi No 31 Safranbolu Karabük',
-  city: 'Safranbolu / Karabük',
+  /** Aranabilir numara */
+  phoneDisplay: c.phone,
+  phoneHref: `tel:+90${digits(c.phone)}`,
+  /** WhatsApp numarası */
+  whatsappDisplay: c.whatsapp,
+  whatsappNumber: `90${digits(c.whatsapp)}`,
+  whatsappDefault: c.whatsappMessage,
+  instagramHandle: `@${ig}`,
+  instagramUrl: `https://www.instagram.com/${ig}/`,
+  instagramDmUrl: `https://ig.me/m/${ig}`,
+  email: c.email,
+  addressLines: [c.addressLine1, c.addressLine2, c.city].filter(Boolean),
+  addressFull: [c.addressLine1, c.addressLine2, c.city].filter(Boolean).join(', '),
+  city: c.city,
 };
 
 export const whatsappUrl = (msg?: string) =>
   `https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(msg?.trim() || CONTACT.whatsappDefault)}`;
 
-const q = encodeURIComponent(CONTACT.mapsQuery);
+/* ------------------------------------------------------------------ */
+/*  Harita & navigasyon                                                 */
+/* ------------------------------------------------------------------ */
+const hasCoords = Boolean(c.mapLat && c.mapLng);
+const coords = `${String(c.mapLat).trim()},${String(c.mapLng).trim()}`;
+const dest = encodeURIComponent(hasCoords ? coords : `Sezer Ünlü Medya, ${CONTACT.addressFull}`);
+const label = encodeURIComponent('Sezer Ünlü Medya');
+
 export const MAPS = {
-  google: `https://www.google.com/maps/dir/?api=1&destination=${q}&travelmode=driving`,
-  apple: `https://maps.apple.com/?daddr=${q}&dirflg=d`,
-  yandex: `https://yandex.com.tr/harita/?text=${q}`,
-  waze: `https://waze.com/ul?q=${q}&navigate=yes`,
-  embed: `https://maps.google.com/maps?q=${q}&z=16&output=embed`,
+  google: `https://www.google.com/maps/dir/?api=1&destination=${dest}&travelmode=driving`,
+  apple: `https://maps.apple.com/?daddr=${dest}&q=${label}&dirflg=d`,
+  yandex: hasCoords
+    ? `https://yandex.com.tr/harita/?rtext=~${coords}&rtt=auto`
+    : `https://yandex.com.tr/harita/?text=${dest}`,
+  waze: hasCoords ? `https://waze.com/ul?ll=${coords}&navigate=yes` : `https://waze.com/ul?q=${dest}&navigate=yes`,
+  embed: hasCoords
+    ? `https://maps.google.com/maps?q=${encodeURIComponent(`${coords} (Sezer Ünlü Medya)`)}&z=18&output=embed`
+    : `https://maps.google.com/maps?q=${dest}&z=18&output=embed`,
 };
 
-/** Yol tarifi düğmeleri — sırayla gösterilir */
+/** Cihaza göre navigasyon: iPhone/iPad → Apple Haritalar, diğerleri → Google Haritalar (uygulama yüklüyse uygulamada açılır) */
+export function nativeNavUrl() {
+  if (typeof navigator === 'undefined') return MAPS.google;
+  const ua = navigator.userAgent;
+  const iOS = /iPhone|iPad|iPod/.test(ua) || (ua.includes('Macintosh') && navigator.maxTouchPoints > 1);
+  return iOS ? MAPS.apple : MAPS.google;
+}
+
 export const NAV_APPS = [
-  { id: 'google', name: 'Google Haritalar', href: MAPS.google, hint: 'Android & iPhone' },
-  { id: 'apple', name: 'Apple Haritalar', href: MAPS.apple, hint: 'iPhone' },
-  { id: 'yandex', name: 'Yandex Navigasyon', href: MAPS.yandex, hint: 'Türkiye’de yaygın' },
-  { id: 'waze', name: 'Waze', href: MAPS.waze, hint: 'Sesli navigasyon' },
+  { id: 'google', name: 'Google Haritalar', href: MAPS.google },
+  { id: 'apple', name: 'Apple Haritalar', href: MAPS.apple },
+  { id: 'yandex', name: 'Yandex', href: MAPS.yandex },
+  { id: 'waze', name: 'Waze', href: MAPS.waze },
 ] as const;
 
 /* ------------------------------------------------------------------ */
 /*  Fotoğraflar                                                         */
 /* ------------------------------------------------------------------ */
-export const photoBySlug = (slug: string): Photo => {
-  const p = PHOTOS.find((x) => x.slug === slug);
-  if (!p) throw new Error(`Fotoğraf bulunamadı: ${slug}`);
-  return p;
-};
-
-export const CATEGORY_LABELS: Record<'all' | PhotoCategory, string> = {
-  all: 'Tümü',
-  plato: 'Plato & Konsept',
-  dis: 'Dış Çekim',
-  portre: 'Gelin Portreleri',
-};
-
-/** Portfolyo sırası: güçlü kareler önde, kategoriler karışık */
-export const PORTFOLIO_ORDER = [
-  'plato-ruzgar-degirmeni',
-  'jeep-gun-batimi',
-  'vitray-kutuphane',
-  'sahil-gun-batimi',
-  'gelin-sutun-buket',
-  'gol-kayik',
-  'kirmizi-perde-tac',
-  'sapkali-buket',
-  'sutunlar-gozluklu',
-  'plato-antik-salon',
-  'sapkali-gelin-kosk',
-  'palmiye-yolu',
-  'kirmizi-perde-buket',
-  'melek-cesme',
-  'kapak-sera-piyano',
-  'jeep-tarla',
-  'ayna-yansima',
-  'sutunlu-kosk',
-  'gelin-tac-sutun',
-  'kirmizi-perde-oturan',
-  'sapkali-kucak',
-  'yesil-studyo',
-  'kirmizi-perde-avize',
-  'eldiven-detay',
-];
-
-export const PORTFOLIO: Photo[] = PORTFOLIO_ORDER.map(photoBySlug);
-
-/* ------------------------------------------------------------------ */
-/*  Hizmetler                                                           */
-/* ------------------------------------------------------------------ */
-export const SERVICES = [
-  {
-    title: 'Düğün Çekimi',
-    text: 'Hazırlıktan son dansa kadar gününüzün duygusunu doğal ve zamansız karelerle anlatıyoruz.',
-    photo: 'kirmizi-perde-buket',
-  },
-  {
-    title: 'Nişan & Söz',
-    text: 'Aileyle, dostlarla paylaşılan o ilk heyecanı samimi ve sıcak bir dille kayda geçiriyoruz.',
-    photo: 'jeep-tarla',
-  },
-  {
-    title: 'Plato & Dış Çekim',
-    text: 'Konsept platolarda ve doğada; ışığı, mekânı ve pozu sizin hikâyenize göre kurguluyoruz.',
-    photo: 'gol-kayik',
-  },
-];
-
-export const STEPS = [
-  { n: '01', title: 'Tanışalım', text: 'WhatsApp veya telefonla tarihinizi ve hayalinizdeki çekimi konuşalım.' },
-  { n: '02', title: 'Planlayalım', text: 'Mekân, konsept ve saat planını birlikte netleştirip tarihinizi ayıralım.' },
-  { n: '03', title: 'Çekim günü', text: 'Rahat, yönlendirmeli ve keyifli bir çekimle anları doğal hâliyle yakalayalım.' },
-  { n: '04', title: 'Teslim', text: 'Tek tek seçilip renk düzenlemesi yapılmış fotoğraflarınızı teslim edelim.' },
-];
-
-export const FAQ = [
-  {
-    q: 'Fiyatlarınızı nasıl öğrenebilirim?',
-    a: 'Fiyatlar çekim türüne, süreye ve tarihe göre değişiyor. WhatsApp’tan tarihinizi ve çekim türünü yazmanız yeterli; size özel bilgiyi hızlıca iletiyoruz.',
-  },
-  {
-    q: 'Randevu nasıl alınır?',
-    a: 'Sayfadaki “Bilgi Al” formunu doldurabilir, WhatsApp’tan yazabilir ya da doğrudan arayabilirsiniz. Tarih ve detaylar netleşince gününüz sizin adınıza ayrılır.',
-  },
-  {
-    q: 'Hangi mekânlarda çekim yapıyorsunuz?',
-    a: 'Safranbolu ve Karabük çevresindeki konsept platolarda, doğal dış mekânlarda ve düğün/nişan mekânınızda çekim yapıyoruz. Size en uygun mekânı birlikte seçiyoruz.',
-  },
-  {
-    q: 'Ofisinize gelerek görüşebilir miyiz?',
-    a: 'Elbette. Gelmeden önce kısa bir arama veya mesajla haber vermeniz yeterli; örnek albümleri birlikte inceleyebiliriz.',
-  },
-];
+/** Bulunamazsa (ör. panelden silindiyse) yedek fotoğrafa düşer; site asla bozulmaz. */
+export const photoBySlug = (slug: string | undefined, fallbackIndex = 0): Photo =>
+  PHOTOS.find((x) => x.slug === slug) ?? PHOTOS[Math.min(fallbackIndex, PHOTOS.length - 1)];

@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Photo } from '../data/types';
-import { whatsappUrl } from '../data/site';
+import { SITE_URL, whatsappUrl } from '../data/site';
 import { useEscape, useScrollLock } from '../hooks';
-import { largest, srcFor } from './Img';
+import { bestSrc, preload } from './Img';
 import { ChevronLeft, ChevronRight, CloseIcon, WhatsAppIcon } from './Icons';
 
 interface Props {
@@ -12,10 +12,30 @@ interface Props {
   onClose: () => void;
 }
 
-/** Tam ekran, en yüksek çözünürlüklü görüntüleyici: klavye, kaydırma (swipe) ve ön yükleme destekli. */
+/** Fotoğrafın ekranda kaplayacağı genişliğe göre en keskin kaynağı seçer. */
+export function lightboxSrc(p: Photo) {
+  const mobile = window.innerWidth <= 700;
+  const boxW = window.innerWidth - (mobile ? 0 : 144);
+  const boxH = window.innerHeight - (mobile ? 150 : 140);
+  const width = Math.min(boxW, boxH * (p.w / p.h));
+  return bestSrc(p, width, 1000); // görüntüleyicide en az ~1000 px: her ekranda net
+}
+
+interface Layer {
+  key: string;
+  src: string;
+  alt: string;
+}
+
+/**
+ * Tam ekran görüntüleyici.
+ * Bulanık önizleme YOK: fotoğraf tam çözünürlükte indirilip çözüldükten sonra
+ * yumuşak bir geçişle gösterilir; önceki fotoğraf o ana kadar ekranda kalır.
+ */
 export default function Lightbox({ items, index, onIndex, onClose }: Props) {
   const photo = items[index];
-  const [hiLoaded, setHiLoaded] = useState(false);
+  const [layers, setLayers] = useState<Layer[]>([]);
+  const [loading, setLoading] = useState(false);
   const touch = useRef<{ x: number; y: number } | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
 
@@ -33,19 +53,37 @@ export default function Lightbox({ items, index, onIndex, onClose }: Props) {
     return () => window.removeEventListener('keydown', h);
   });
 
-  useEffect(() => {
-    closeRef.current?.focus();
-  }, []);
+  useEffect(() => closeRef.current?.focus(), []);
 
-  // Komşu fotoğrafları önceden yükle → geçişler anında olur
+  // Adres çubuğunda paylaşılabilir bağlantı (#foto=...)
   useEffect(() => {
-    setHiLoaded(false);
-    [1, -1].forEach((d) => {
-      const n = items[(index + d + items.length) % items.length];
-      const img = new Image();
-      img.src = largest(n);
+    history.replaceState(null, '', `#foto=${photo.slug}`);
+  }, [photo.slug]);
+  useEffect(
+    () => () => {
+      if (location.hash.startsWith('#foto=')) history.replaceState(null, '', location.pathname + location.search);
+    },
+    [],
+  );
+
+  // Seçili fotoğrafı tam çözünürlükte hazırla, hazır olunca geçiş yap
+  useEffect(() => {
+    let alive = true;
+    const src = lightboxSrc(photo);
+    const spinner = window.setTimeout(() => alive && setLoading(true), 180);
+    preload(src).then(() => {
+      if (!alive) return;
+      window.clearTimeout(spinner);
+      setLoading(false);
+      setLayers((prev) => [...prev.filter((l) => l.key !== photo.slug).slice(-1), { key: photo.slug, src, alt: photo.alt }]);
     });
-  }, [index, items]);
+    // Komşuları arka planda hazırla → sonraki geçiş anında olur
+    [1, -1].forEach((d) => preload(lightboxSrc(items[(index + d + items.length) % items.length])));
+    return () => {
+      alive = false;
+      window.clearTimeout(spinner);
+    };
+  }, [photo, index, items]);
 
   return (
     <div
@@ -54,7 +92,9 @@ export default function Lightbox({ items, index, onIndex, onClose }: Props) {
       aria-modal="true"
       aria-label="Fotoğraf görüntüleyici"
       onClick={onClose}
-      onTouchStart={(e) => (touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY })}
+      onTouchStart={(e) => {
+        if (e.touches.length === 1) touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      }}
       onTouchEnd={(e) => {
         if (!touch.current) return;
         const dx = e.changedTouches[0].clientX - touch.current.x;
@@ -73,18 +113,19 @@ export default function Lightbox({ items, index, onIndex, onClose }: Props) {
         </button>
       </div>
 
-      <figure className="lightbox__figure" key={photo.slug}>
-        {/* Düşük çözünürlüklü önizleme, yüksek çözünürlük gelene kadar görünür */}
-        <img className="lightbox__img lightbox__img--lo" src={srcFor(photo, 1080)} alt="" aria-hidden />
-        <img
-          className={`lightbox__img lightbox__img--hi ${hiLoaded ? 'is-loaded' : ''}`}
-          src={largest(photo)}
-          alt={photo.alt}
-          onLoad={() => setHiLoaded(true)}
-          onClick={(e) => e.stopPropagation()}
-          draggable={false}
-        />
-      </figure>
+      <div className="lightbox__stage">
+        {layers.map((l, i) => (
+          <img
+            key={l.key}
+            className={`lightbox__img ${i === layers.length - 1 ? 'is-front' : 'is-back'}`}
+            src={l.src}
+            alt={l.alt}
+            onClick={(e) => e.stopPropagation()}
+            draggable={false}
+          />
+        ))}
+        {loading && <span className="lightbox__spinner" aria-label="Yükleniyor" />}
+      </div>
 
       <button
         type="button"
@@ -110,16 +151,15 @@ export default function Lightbox({ items, index, onIndex, onClose }: Props) {
       </button>
 
       <div className="lightbox__footer" onClick={(e) => e.stopPropagation()}>
-        <p className="lightbox__caption">{photo.alt}</p>
         <a
-          className="btn btn--whatsapp btn--sm"
+          className="btn btn--wa-light"
           href={whatsappUrl(
-            `Merhaba Sezer Ünlü Medya, sitenizde gördüğüm “${photo.alt}” fotoğrafındaki gibi bir çekim için bilgi almak istiyorum.`,
+            `Merhaba Sezer Ünlü Medya, sitenizdeki bu fotoğraftaki gibi bir çekim için bilgi almak istiyorum: ${SITE_URL}/#foto=${photo.slug}`,
           )}
           target="_blank"
           rel="noopener noreferrer"
         >
-          <WhatsAppIcon size={16} /> Bu tarz çekim için bilgi al
+          <WhatsAppIcon size={18} className="wa-green" /> Bu tarz çekim için bilgi al
         </a>
       </div>
     </div>

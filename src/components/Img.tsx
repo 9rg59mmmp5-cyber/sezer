@@ -1,9 +1,31 @@
 import { useState, type CSSProperties } from 'react';
 import type { Photo } from '../data/types';
 
-export const srcFor = (p: Photo, w: number) => `/photos/${p.slug}-${w}.webp`;
+export const srcFor = (p: Photo, w: number) => `/photos/${p.slug}-${w}.${p.ext ?? 'webp'}`;
 export const srcSetFor = (p: Photo) => p.widths.map((w) => `${srcFor(p, w)} ${w}w`).join(', ');
 export const largest = (p: Photo) => srcFor(p, p.widths[p.widths.length - 1]);
+
+/** Ekranı keskin dolduracak en uygun genişliği seçer (cihaz piksel oranı dahil). */
+export function bestSrc(p: Photo, cssWidth: number, minPx = 0) {
+  // %15 pay: ekranda her zaman bir tık daha büyük kaynak → tam netlik
+  const need = Math.max(minPx, cssWidth * Math.min(window.devicePixelRatio || 1, 3) * 1.15);
+  const w = p.widths.find((x) => x >= need) ?? p.widths[p.widths.length - 1];
+  return srcFor(p, w);
+}
+
+const decoded = new Map<string, Promise<void>>();
+/** Görseli indirip çözer (decode); tekrar çağrılınca aynı sözü döndürür. */
+export function preload(src: string) {
+  let pr = decoded.get(src);
+  if (!pr) {
+    const img = new Image();
+    img.decoding = 'async';
+    img.src = src;
+    pr = img.decode().catch(() => new Promise<void>((res) => (img.complete ? res() : (img.onload = img.onerror = () => res()))));
+    decoded.set(src, pr);
+  }
+  return pr;
+}
 
 interface ImgProps {
   photo: Photo;

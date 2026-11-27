@@ -28,12 +28,15 @@
           "value": "public, max-age=31536000, immutable"
         }
       ]
-    }
-  ],
-  "crons": [
+    },
     {
-      "path": "/api/instagram-refresh",
-      "schedule": "17 5 * * 1"
+      "source": "/(favicon.ico|favicon.png|apple-touch-icon.png|icon-192.png|icon-512.png|og-image.jpg)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
     }
   ]
 }

@@ -1,17 +1,19 @@
-import { CONTACT, photoBySlug, whatsappUrl } from '../data/site';
+import { CONTENT, photoBySlug, whatsappUrl } from '../data/site';
 import { srcSetFor, srcFor } from './Img';
 import { ChevronDown, WhatsAppIcon } from './Icons';
-
-const landscape = photoBySlug('plato-ruzgar-degirmeni');
-const portrait = photoBySlug('plato-antik-salon');
+import Rich from './Rich';
 
 export default function Hero() {
+  const t = CONTENT.hero;
+  const landscape = photoBySlug(t.desktopPhoto, 0);
+  const portrait = photoBySlug(t.mobilePhoto, 0);
+
   return (
     <section id="top" className="hero" aria-label="Giriş">
       <picture className="hero__media">
         <source media="(orientation: portrait)" srcSet={srcSetFor(portrait)} sizes="100vw" />
         <img
-          src={srcFor(landscape, 1600)}
+          src={srcFor(landscape, landscape.widths[Math.min(2, landscape.widths.length - 1)])}
           srcSet={srcSetFor(landscape)}
           sizes="100vw"
           alt={landscape.alt}
@@ -23,21 +25,21 @@ export default function Hero() {
       <div className="hero__shade" />
 
       <div className="container hero__content">
-        <p className="eyebrow eyebrow--light">Düğün · Nişan · Plato &amp; Dış Çekim</p>
+        <p className="eyebrow eyebrow--light hero__eyebrow">{t.eyebrow}</p>
         <h1 className="hero__title">
-          <span className="hero__slogan">Sizin Hikâyeniz</span>
+          <span className="hero__slogan">{t.slogan}</span>
           <span className="hero__sub">
-            En özel gününüz, <em>ömür boyu saklanacak</em> karelerde.
+            <Rich text={t.title} />
           </span>
         </h1>
-        <p className="hero__lead">{CONTACT.city} · Profesyonel düğün ve nişan fotoğrafçılığı</p>
+        <p className="hero__lead">{t.text}</p>
 
         <div className="hero__cta">
           <a href="#portfolyo" className="btn btn--light btn--lg">
-            Çalışmalarımızı görün
+            {t.buttonPrimary}
           </a>
           <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="btn btn--whatsapp btn--lg">
-            <WhatsAppIcon size={18} /> Tarihinizi sorun
+            <WhatsAppIcon size={18} /> {t.buttonWhatsapp}
           </a>
         </div>
       </div>

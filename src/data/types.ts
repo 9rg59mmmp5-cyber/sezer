@@ -1,11 +1,11 @@
-export type PhotoCategory = 'plato' | 'dis' | 'portre';
-
 export interface Photo {
   slug: string;
-  cat: PhotoCategory;
+  /** Arama motorları ve ekran okuyucular için açıklama — sitede görünmez */
   alt: string;
   w: number;
   h: number;
   widths: number[];
   color: string;
+  /** Dosya uzantısı (varsayılan webp) */
+  ext?: 'webp' | 'jpg';
 }

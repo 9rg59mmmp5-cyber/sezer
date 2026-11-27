@@ -1,0 +1,338 @@
+[
+ {
+  "slug": "plato-ruzgar-degirmeni",
+  "alt": "Taş platoda dev pervane önünde gelin ve damat",
+  "w": 8192,
+  "h": 5464,
+  "widths": [
+   640,
+   1080,
+   1600,
+   2400
+  ],
+  "color": "#5d5049",
+  "ext": "webp"
+ },
+ {
+  "slug": "jeep-gun-batimi",
+  "alt": "Gün batımında klasik jeep üzerinde coşkulu çift",
+  "w": 1718,
+  "h": 2576,
+  "widths": [
+   640,
+   1080,
+   1600,
+   1718
+  ],
+  "color": "#9d8b7d",
+  "ext": "webp"
+ },
+ {
+  "slug": "vitray-kutuphane",
+  "alt": "Vitraylı kütüphane salonunda gelinlik",
+  "w": 1718,
+  "h": 2576,
+  "widths": [
+   640,
+   1080,
+   1600,
+   1718
+  ],
+  "color": "#413831",
+  "ext": "webp"
+ },
+ {
+  "slug": "sahil-gun-batimi",
+  "alt": "Gün batımında sahilde koşan çift",
+  "w": 1718,
+  "h": 2576,
+  "widths": [
+   640,
+   1080,
+   1600,
+   1718
+  ],
+  "color": "#beb2a8",
+  "ext": "webp"
+ },
+ {
+  "slug": "gelin-sutun-buket",
+  "alt": "Sütun önünde beyaz buketli gelin portresi",
+  "w": 1718,
+  "h": 2576,
+  "widths": [
+   640,
+   1080,
+   1600,
+   1718
+  ],
+  "color": "#9a978e",
+  "ext": "webp"
+ },
+ {
+  "slug": "gol-kayik",
+  "alt": "Kemerli göl kenarında kayıkta gelin ve damat",
+  "w": 1718,
+  "h": 2576,
+  "widths": [
+   640,
+   1080,
+   1600,
+   1718
+  ],
+  "color": "#91948b",
+  "ext": "webp"
+ },
+ {
+  "slug": "kirmizi-perde-tac",
+  "alt": "Kırmızı perde önünde taçlı gelin ve damat",
+  "w": 1718,
+  "h": 2576,
+  "widths": [
+   640,
+   1080,
+   1600,
+   1718
+  ],
+  "color": "#512126",
+  "ext": "webp"
+ },
+ {
+  "slug": "sapkali-buket",
+  "alt": "Beyaz köşk önünde buketini kaldıran gelin",
+  "w": 1718,
+  "h": 2576,
+  "widths": [
+   640,
+   1080,
+   1600,
+   1718
+  ],
+  "color": "#847c69",
+  "ext": "webp"
+ },
+ {
+  "slug": "sutunlar-gozluklu",
+  "alt": "Çiçekli sütunlar arasında güneş gözlüklü neşeli çift",
+  "w": 1718,
+  "h": 2576,
+  "widths": [
+   640,
+   1080,
+   1600,
+   1718
+  ],
+  "color": "#78756a",
+  "ext": "webp"
+ },
+ {
+  "slug": "plato-antik-salon",
+  "alt": "Antik heykelli salonda uzun duvaklı gelin ve damat",
+  "w": 5464,
+  "h": 8192,
+  "widths": [
+   640,
+   1080,
+   1600,
+   2400
+  ],
+  "color": "#67574b",
+  "ext": "webp"
+ },
+ {
+  "slug": "sapkali-gelin-kosk",
+  "alt": "Beyaz köşk önünde omzunun üzerinden bakan gelin",
+  "w": 1718,
+  "h": 2576,
+  "widths": [
+   640,
+   1080,
+   1600,
+   1718
+  ],
+  "color": "#7d7a6f",
+  "ext": "webp"
+ },
+ {
+  "slug": "palmiye-yolu",
+  "alt": "Palmiyeli kum yolunda el ele yürüyen çift",
+  "w": 1718,
+  "h": 2576,
+  "widths": [
+   640,
+   1080,
+   1600,
+   1718
+  ],
+  "color": "#a59b8c",
+  "ext": "webp"
+ },
+ {
+  "slug": "kirmizi-perde-buket",
+  "alt": "Kırmızı perde önünde buketini kaldıran gelin",
+  "w": 1718,
+  "h": 2576,
+  "widths": [
+   640,
+   1080,
+   1600,
+   1718
+  ],
+  "color": "#3c1d1f",
+  "ext": "webp"
+ },
+ {
+  "slug": "melek-cesme",
+  "alt": "Melek heykelli çeşme önünde gelin portresi",
+  "w": 1718,
+  "h": 2576,
+  "widths": [
+   640,
+   1080,
+   1600,
+   1718
+  ],
+  "color": "#6b6962",
+  "ext": "webp"
+ },
+ {
+  "slug": "kapak-sera-piyano",
+  "alt": "Cam serada piyano başında gelin ve damat",
+  "w": 1684,
+  "h": 2576,
+  "widths": [
+   640,
+   1080,
+   1600,
+   1684
+  ],
+  "color": "#716d54",
+  "ext": "webp"
+ },
+ {
+  "slug": "jeep-tarla",
+  "alt": "Altın başaklar arasında jeep önünde nişanlı çift",
+  "w": 1718,
+  "h": 2576,
+  "widths": [
+   640,
+   1080,
+   1600,
+   1718
+  ],
+  "color": "#ab9c8c",
+  "ext": "webp"
+ },
+ {
+  "slug": "ayna-yansima",
+  "alt": "Altın varaklı aynada çiftin yansıması",
+  "w": 1718,
+  "h": 2576,
+  "widths": [
+   640,
+   1080,
+   1600,
+   1718
+  ],
+  "color": "#7c765a",
+  "ext": "webp"
+ },
+ {
+  "slug": "sutunlu-kosk",
+  "alt": "Sütunlu köşk merdivenlerinde gelin ve damat",
+  "w": 1718,
+  "h": 2576,
+  "widths": [
+   640,
+   1080,
+   1600,
+   1718
+  ],
+  "color": "#8d8171",
+  "ext": "webp"
+ },
+ {
+  "slug": "gelin-tac-sutun",
+  "alt": "Taçlı gelin sütunlar arasında",
+  "w": 1718,
+  "h": 2576,
+  "widths": [
+   640,
+   1080,
+   1600,
+   1718
+  ],
+  "color": "#9d9a96",
+  "ext": "webp"
+ },
+ {
+  "slug": "kirmizi-perde-oturan",
+  "alt": "Kırmızı perde önünde oturan gelin ve damat",
+  "w": 1718,
+  "h": 2576,
+  "widths": [
+   640,
+   1080,
+   1600,
+   1718
+  ],
+  "color": "#4b1e21",
+  "ext": "webp"
+ },
+ {
+  "slug": "sapkali-kucak",
+  "alt": "Şapkalı gelini kucağında taşıyan damat",
+  "w": 1718,
+  "h": 2576,
+  "widths": [
+   640,
+   1080,
+   1600,
+   1718
+  ],
+  "color": "#988a7d",
+  "ext": "webp"
+ },
+ {
+  "slug": "yesil-studyo",
+  "alt": "Yeşil bitkili stüdyoda el ele gelin ve damat",
+  "w": 1718,
+  "h": 2576,
+  "widths": [
+   640,
+   1080,
+   1600,
+   1718
+  ],
+  "color": "#94938b",
+  "ext": "webp"
+ },
+ {
+  "slug": "kirmizi-perde-avize",
+  "alt": "Kırmızı kadife perde ve avize önünde çift",
+  "w": 1718,
+  "h": 2576,
+  "widths": [
+   640,
+   1080,
+   1600,
+   1718
+  ],
+  "color": "#4d3438",
+  "ext": "webp"
+ },
+ {
+  "slug": "eldiven-detay",
+  "alt": "Tül eldiven, yüzük ve gelin buketi detayı",
+  "w": 1718,
+  "h": 2576,
+  "widths": [
+   640,
+   1080,
+   1600,
+   1718
+  ],
+  "color": "#81776a",
+  "ext": "webp"
+ }
+]
