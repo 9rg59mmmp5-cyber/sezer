@@ -5,7 +5,7 @@ import { preload, srcFor, srcSetFor } from './Img';
 import { ChevronDown, WhatsAppIcon } from './Icons';
 import Rich from './Rich';
 
-const SLIDE_MS = 5200;
+const SLIDE_MS = 3000;
 const MAX_SLIDES = 7;
 
 function usePortrait() {
@@ -24,8 +24,11 @@ function usePortrait() {
 function slidesFor(portrait: boolean): Photo[] {
   const t = CONTENT.hero;
   const first = photoBySlug(portrait ? t.mobilePhoto : t.desktopPhoto, 0);
-  const sameOrientation = PHOTOS.filter((p) => p.slug !== first.slug && (portrait ? p.h > p.w : p.w > p.h));
-  return [first, ...sameOrientation].slice(0, MAX_SLIDES);
+  const rest = PHOTOS.filter((p) => p.slug !== first.slug);
+  // Telefonda dikey, bilgisayarda önce yatay fotoğraflar; yetmezse diğerleriyle tamamlanır.
+  const pref = rest.filter((p) => (portrait ? p.h > p.w : p.w > p.h));
+  const other = rest.filter((p) => !pref.includes(p));
+  return [first, ...pref, ...other].slice(0, MAX_SLIDES);
 }
 
 const pickSrc = (p: Photo, portrait: boolean) => {

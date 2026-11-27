@@ -501,7 +501,7 @@ em {
   object-position: 50% 55%;
   opacity: 0;
   transform: scale(1.06);
-  transition: opacity 1.6s ease, transform 7s linear;
+  transition: opacity 1s ease, transform 4s linear;
 }
 .hero__slide.is-active {
   opacity: 1;
