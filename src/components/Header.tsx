@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { CONTACT, CONTENT, whatsappUrl } from '../data/site';
 import { useEscape, useScrolled, useScrollLock } from '../hooks';
 import { CloseIcon, InstagramIcon, MenuIcon, NavIcon, PhoneIcon, WhatsAppIcon } from './Icons';
@@ -15,6 +15,10 @@ export default function Header() {
   const scrolled = useScrolled(60);
   const [open, setOpen] = useState(false);
   useScrollLock(open);
+  useEffect(() => {
+    document.body.classList.toggle('menu-open', open);
+    return () => document.body.classList.remove('menu-open');
+  }, [open]);
   useEscape(open, () => setOpen(false));
 
   const solid = scrolled || open;

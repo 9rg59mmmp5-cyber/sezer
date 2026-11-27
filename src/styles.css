@@ -357,8 +357,8 @@ em {
   color: #fff;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 28px;
+  justify-content: flex-start;
+  gap: 36px;
   overflow-y: auto;
   opacity: 0;
   visibility: hidden;
@@ -398,6 +398,12 @@ em {
 .mobile-menu__foot {
   display: grid;
   gap: 12px;
+  margin-top: 8px;
+  padding-bottom: 96px;
+}
+body.menu-open .quickbar,
+body.menu-open .fab {
+  display: none !important;
 }
 .mobile-menu__slogan {
   font-family: var(--font-script);
