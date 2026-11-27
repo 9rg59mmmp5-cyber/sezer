@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
-import { CONTACT, MAPS, whatsappUrl } from '../data/site';
-import { InstagramIcon, NavIcon, PhoneIcon, PinIcon, WhatsAppIcon } from './Icons';
+import { CONTACT, MAPS, NAV_APPS, whatsappUrl } from '../data/site';
+import { ArrowRight, CheckIcon, CopyIcon, InstagramIcon, NavIcon, PhoneIcon, PinIcon, WhatsAppIcon } from './Icons';
 
 const TYPES = ['Düğün', 'Nişan / Söz', 'Plato çekimi', 'Dış çekim', 'Diğer'];
 
@@ -10,7 +10,7 @@ function formatPhone(raw: string) {
   return parts.length ? `0${parts.join(' ')}` : '';
 }
 
-export function ContactActions({ compact = false }: { compact?: boolean }) {
+export function ContactActions({ compact = false, onNavigate }: { compact?: boolean; onNavigate?: () => void }) {
   return (
     <div className={`actions ${compact ? 'actions--compact' : ''}`}>
       <a className="action action--whatsapp" href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
@@ -34,11 +34,11 @@ export function ContactActions({ compact = false }: { compact?: boolean }) {
           <small>{CONTACT.instagramHandle}</small>
         </span>
       </a>
-      <a className="action action--map" href={MAPS.google} target="_blank" rel="noopener noreferrer">
+      <a className="action action--map" href="#yol-tarifi" onClick={onNavigate}>
         <NavIcon size={22} />
         <span>
           <strong>Yol tarifi alın</strong>
-          <small>Google Haritalar</small>
+          <small>Adım adım tarif</small>
         </span>
       </a>
     </div>
@@ -127,6 +127,83 @@ function InquiryForm() {
   );
 }
 
+function CopyAddress() {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(CONTACT.addressFull);
+    } catch {
+      const t = document.createElement('textarea');
+      t.value = CONTACT.addressFull;
+      document.body.appendChild(t);
+      t.select();
+      document.execCommand('copy');
+      t.remove();
+    }
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 2200);
+  };
+  return (
+    <button type="button" className="copy-btn" onClick={copy} aria-live="polite">
+      {copied ? <CheckIcon size={16} /> : <CopyIcon size={16} />}
+      {copied ? 'Adres kopyalandı' : 'Adresi kopyala'}
+    </button>
+  );
+}
+
+function Directions() {
+  return (
+    <div id="yol-tarifi" className="directions reveal">
+      <div className="directions__info">
+        <h3 className="directions__title">Bize nasıl gelirsiniz?</h3>
+
+        <div className="directions__address">
+          <PinIcon size={22} />
+          <address>
+            {CONTACT.addressLines.map((l) => (
+              <span key={l}>{l}</span>
+            ))}
+          </address>
+        </div>
+        <CopyAddress />
+
+        <ol className="directions__steps">
+          <li>
+            <strong>Uygulamanızı seçin.</strong> Aşağıdaki düğmelerden telefonunuzda kullandığınız haritaya dokunun.
+          </li>
+          <li>
+            <strong>Hedef otomatik gelir.</strong> Uygulama açıldığında ofis adresimiz hedef olarak girilmiş olur.
+          </li>
+          <li>
+            <strong>“Başlat” / “Yola çık” düğmesine dokunun.</strong> Sesli navigasyon sizi kapıya kadar getirir.
+          </li>
+          <li>
+            <strong>Ana İş Merkezi’ne gelince</strong> 1. kata çıkın; 31 numaralı ofis bizim. Bulamazsanız{' '}
+            <a href={CONTACT.phoneHref}>{CONTACT.phoneDisplay}</a>’ü arayın.
+          </li>
+        </ol>
+
+        <div className="nav-apps">
+          {NAV_APPS.map((a) => (
+            <a key={a.id} className={`nav-app nav-app--${a.id}`} href={a.href} target="_blank" rel="noopener noreferrer">
+              <NavIcon size={20} />
+              <span>
+                <strong>{a.name}</strong>
+                <small>{a.hint}</small>
+              </span>
+              <ArrowRight size={18} className="nav-app__arrow" />
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div className="directions__map">
+        <iframe title="Sezer Ünlü Medya konumu" src={MAPS.embed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+      </div>
+    </div>
+  );
+}
+
 export default function Contact() {
   return (
     <section id="iletisim" className="section contact">
@@ -134,11 +211,9 @@ export default function Contact() {
         <div className="section-head section-head--light reveal">
           <p className="eyebrow eyebrow--gold">İletişim &amp; Ulaşım</p>
           <h2 className="section-title">
-            Tarihinizi konuşalım, <em>gerisini bize bırakın</em>
+            Sizin hikâyenizi <em>birlikte yazalım</em>
           </h2>
-          <p className="section-lead">
-            Müsaitlik ve fiyat bilgisi için bize dilediğiniz kanaldan ulaşın; size en kısa sürede dönüş yapalım.
-          </p>
+          <p className="section-lead">Müsaitlik ve fiyat bilgisi için dilediğiniz kanaldan ulaşın; size en kısa sürede dönüş yapalım.</p>
         </div>
 
         <a href={CONTACT.phoneHref} className="contact__phone reveal">
@@ -148,39 +223,10 @@ export default function Contact() {
 
         <ContactActions />
 
-        <div className="contact__grid">
-          <div className="contact__map reveal">
-            <iframe
-              title="Sezer Ünlü Medya konumu"
-              src={MAPS.embed}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
-            />
-            <div className="contact__address">
-              <PinIcon size={20} />
-              <address>
-                <strong>Ofisimiz</strong>
-                {CONTACT.addressLines.map((l) => (
-                  <span key={l}>{l}</span>
-                ))}
-              </address>
-            </div>
-            <div className="contact__routes">
-              <a href={MAPS.google} target="_blank" rel="noopener noreferrer">
-                Google Haritalar
-              </a>
-              <a href={MAPS.apple} target="_blank" rel="noopener noreferrer">
-                Apple Haritalar
-              </a>
-              <a href={MAPS.yandex} target="_blank" rel="noopener noreferrer">
-                Yandex
-              </a>
-            </div>
-          </div>
-          <div className="reveal">
-            <InquiryForm />
-          </div>
+        <Directions />
+
+        <div className="contact__form reveal">
+          <InquiryForm />
         </div>
       </div>
     </section>

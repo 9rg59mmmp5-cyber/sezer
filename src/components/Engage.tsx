@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { CONTACT, MAPS, photoBySlug, whatsappUrl } from '../data/site';
+import { CONTACT, photoBySlug, whatsappUrl } from '../data/site';
 import { useEscape, useScrollLock } from '../hooks';
 import { ContactActions } from './Contact';
 import Img from './Img';
@@ -84,11 +84,11 @@ export function ContactPrompt({ open, onClose }: { open: boolean; onClose: () =>
           </button>
           <p className="eyebrow">Beğendiniz mi?</p>
           <h2 id="prompt-title" className="modal__title">
-            Sizin hikâyenizi de <em>birlikte çekelim</em>
+            Sıradaki hikâye <em>sizinki olsun</em>
           </h2>
           <p className="modal__text">Tarih ve fiyat bilgisi için tek dokunuşla ulaşın.</p>
 
-          <ContactActions compact />
+          <ContactActions compact onNavigate={onClose} />
 
           <p className="modal__address">
             <PinIcon size={16} /> {CONTACT.addressFull}
@@ -124,7 +124,7 @@ export function QuickBar({ onOpenPrompt }: { onOpenPrompt: () => void }) {
           <WhatsAppIcon size={20} />
           <span>WhatsApp</span>
         </a>
-        <a href={MAPS.google} target="_blank" rel="noopener noreferrer">
+        <a href="#yol-tarifi">
           <NavIcon size={20} />
           <span>Yol tarifi</span>
         </a>

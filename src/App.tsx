@@ -3,7 +3,8 @@ import Hero from './components/Hero';
 import Portfolio from './components/Portfolio';
 import Contact from './components/Contact';
 import { ContactPrompt, QuickBar, useDwellPrompt } from './components/Engage';
-import { Faq, FeatureBand, Footer, InstagramBand, Process, Services } from './components/Sections';
+import { Faq, FeatureBand, Footer, Process, Services } from './components/Sections';
+import InstagramFeed from './components/InstagramFeed';
 import { CONTACT, whatsappUrl } from './data/site';
 import { PhoneIcon, WhatsAppIcon } from './components/Icons';
 import { useReveal } from './hooks';
@@ -13,7 +14,7 @@ function ContactStrip() {
     <div className="strip">
       <div className="container strip__inner">
         <p>
-          <strong>Tarihiniz müsait mi?</strong> Hemen öğrenin.
+          <strong>Tarihiniz müsait mi?</strong> Tek mesajla öğrenin.
         </p>
         <div className="strip__actions">
           <a href={CONTACT.phoneHref} className="btn btn--ghost-dark btn--sm">
@@ -42,12 +43,12 @@ export default function App() {
         <Hero />
         <ContactStrip />
         <Portfolio />
+        <InstagramFeed />
         <FeatureBand />
         <Services />
         <Process />
         <Contact />
         <Faq />
-        <InstagramBand />
       </main>
       <Footer />
       <QuickBar onOpenPrompt={() => prompt.setOpen(true)} />

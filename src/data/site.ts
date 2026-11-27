@@ -26,11 +26,20 @@ export const whatsappUrl = (msg?: string) =>
 
 const q = encodeURIComponent(CONTACT.mapsQuery);
 export const MAPS = {
-  google: `https://www.google.com/maps/dir/?api=1&destination=${q}`,
+  google: `https://www.google.com/maps/dir/?api=1&destination=${q}&travelmode=driving`,
   apple: `https://maps.apple.com/?daddr=${q}&dirflg=d`,
   yandex: `https://yandex.com.tr/harita/?text=${q}`,
+  waze: `https://waze.com/ul?q=${q}&navigate=yes`,
   embed: `https://maps.google.com/maps?q=${q}&z=16&output=embed`,
 };
+
+/** Yol tarifi düğmeleri — sırayla gösterilir */
+export const NAV_APPS = [
+  { id: 'google', name: 'Google Haritalar', href: MAPS.google, hint: 'Android & iPhone' },
+  { id: 'apple', name: 'Apple Haritalar', href: MAPS.apple, hint: 'iPhone' },
+  { id: 'yandex', name: 'Yandex Navigasyon', href: MAPS.yandex, hint: 'Türkiye’de yaygın' },
+  { id: 'waze', name: 'Waze', href: MAPS.waze, hint: 'Sesli navigasyon' },
+] as const;
 
 /* ------------------------------------------------------------------ */
 /*  Fotoğraflar                                                         */
@@ -53,10 +62,14 @@ export const PORTFOLIO_ORDER = [
   'plato-ruzgar-degirmeni',
   'jeep-gun-batimi',
   'vitray-kutuphane',
+  'sahil-gun-batimi',
   'gelin-sutun-buket',
   'gol-kayik',
+  'kirmizi-perde-tac',
   'sapkali-buket',
+  'sutunlar-gozluklu',
   'plato-antik-salon',
+  'sapkali-gelin-kosk',
   'palmiye-yolu',
   'kirmizi-perde-buket',
   'melek-cesme',

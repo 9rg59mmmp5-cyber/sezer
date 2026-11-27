@@ -34,13 +34,16 @@ function distribute(items: Photo[], cols: number) {
 export default function Portfolio() {
   const [filter, setFilter] = useState<Filter>('all');
   const [open, setOpen] = useState<number | null>(null);
+  const [expanded, setExpanded] = useState(false);
   const cols = useColumns();
+  const initial = cols === 3 ? 15 : 10;
 
   const items = useMemo(
     () => (filter === 'all' ? PORTFOLIO : PORTFOLIO.filter((p) => p.cat === filter)),
     [filter],
   );
-  const columns = useMemo(() => distribute(items, cols), [items, cols]);
+  const visible = expanded ? items : items.slice(0, initial);
+  const columns = useMemo(() => distribute(visible, cols), [visible, cols]);
   const sizes = cols === 3 ? '(min-width: 1320px) 420px, 32vw' : '50vw';
 
   return (
@@ -49,7 +52,7 @@ export default function Portfolio() {
         <div className="section-head reveal">
           <p className="eyebrow">Portfolyo</p>
           <h2 className="section-title">
-            Her çift, <em>kendine has</em> bir hikâye
+            Her kare, <em>sizin hikâyeniz</em>
           </h2>
           <p className="section-lead">
             Gerçek çiftlerimizden seçtiğimiz kareler. Büyük boyutta incelemek için fotoğrafa dokunun.
@@ -57,6 +60,7 @@ export default function Portfolio() {
         </div>
 
         <div className="filters" role="tablist" aria-label="Portfolyo kategorileri">
+          <div className="filters__track">
           {FILTERS.map((f) => (
             <button
               key={f}
@@ -64,7 +68,10 @@ export default function Portfolio() {
               role="tab"
               aria-selected={filter === f}
               className={`filter ${filter === f ? 'is-active' : ''}`}
-              onClick={() => setFilter(f)}
+              onClick={() => {
+                setFilter(f);
+                setExpanded(false);
+              }}
             >
               {CATEGORY_LABELS[f]}
               <span className="filter__count">
@@ -72,6 +79,7 @@ export default function Portfolio() {
               </span>
             </button>
           ))}
+          </div>
         </div>
 
         <div className="masonry" style={{ gridTemplateColumns: `repeat(${cols}, 1fr)` }} key={filter}>
@@ -96,6 +104,14 @@ export default function Portfolio() {
             </div>
           ))}
         </div>
+
+        {items.length > visible.length && (
+          <div className="more">
+            <button type="button" className="btn btn--ghost-dark btn--lg" onClick={() => setExpanded(true)}>
+              Tüm fotoğrafları göster ({items.length})
+            </button>
+          </div>
+        )}
       </div>
 
       {open !== null && (

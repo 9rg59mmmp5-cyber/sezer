@@ -25,18 +25,19 @@ export default function Hero() {
       <div className="container hero__content">
         <p className="eyebrow eyebrow--light">Düğün · Nişan · Plato &amp; Dış Çekim</p>
         <h1 className="hero__title">
-          Gününüzün en güzel hâli,
-          <br />
-          <em>yıllarca yeniden yaşanacak kareler.</em>
+          <span className="hero__slogan">Sizin Hikâyeniz</span>
+          <span className="hero__sub">
+            En özel gününüz, <em>ömür boyu saklanacak</em> karelerde.
+          </span>
         </h1>
-        <p className="hero__lead">{CONTACT.city} ve çevresinde profesyonel düğün ve nişan fotoğrafçılığı.</p>
+        <p className="hero__lead">{CONTACT.city} · Profesyonel düğün ve nişan fotoğrafçılığı</p>
 
         <div className="hero__cta">
           <a href="#portfolyo" className="btn btn--light btn--lg">
             Çalışmalarımızı görün
           </a>
           <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="btn btn--whatsapp btn--lg">
-            <WhatsAppIcon size={18} /> Tarih sorun
+            <WhatsAppIcon size={18} /> Tarihinizi sorun
           </a>
         </div>
       </div>

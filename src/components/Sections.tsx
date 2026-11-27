@@ -13,9 +13,9 @@ export function Services() {
             Size özel, <em>sade ve zamansız</em> çekimler
           </h2>
         </div>
-        <div className="services">
+        <div className="services" role="list">
           {SERVICES.map((s, i) => (
-            <article className="service reveal" key={s.title} style={{ transitionDelay: `${i * 90}ms` }}>
+            <article role="listitem" className="service reveal" key={s.title} style={{ transitionDelay: `${i * 90}ms` }}>
               <div className="service__media">
                 <Img photo={photoBySlug(s.photo)} sizes="(min-width: 900px) 33vw, 100vw" />
               </div>
@@ -46,7 +46,8 @@ export function FeatureBand() {
       <Img photo={p} sizes="100vw" className="band__img" />
       <div className="band__shade" />
       <div className="container band__content reveal">
-        <p className="band__quote">“Bir fotoğraf, o günün sesini, ışığını ve heyecanını yeniden hatırlatır.”</p>
+        <p className="band__script">Sizin Hikâyeniz</p>
+        <p className="band__quote">Her çiftin bir hikâyesi var. Biz onu, yıllar sonra da aynı heyecanla bakacağınız karelere dönüştürüyoruz.</p>
         <a href="#iletisim" className="btn btn--light btn--lg">
           Tarihinizi ayırtın <ArrowRight size={18} />
         </a>
@@ -117,36 +118,13 @@ export function Faq() {
   );
 }
 
-export function InstagramBand() {
-  const thumbs = ['gelin-tac-sutun', 'sapkali-kucak', 'vitray-kutuphane', 'eldiven-detay', 'melek-cesme', 'ayna-yansima'];
-  return (
-    <section className="insta" aria-label="Instagram">
-      <a className="insta__grid" href={CONTACT.instagramUrl} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden>
-        {thumbs.map((s) => (
-          <Img key={s} photo={photoBySlug(s)} sizes="(min-width: 900px) 17vw, 33vw" />
-        ))}
-      </a>
-      <div className="insta__cta">
-        <InstagramIcon size={26} />
-        <p>
-          Yeni çekimler, kamera arkası ve hikâyeler için
-          <br />
-          <strong>{CONTACT.instagramHandle}</strong>
-        </p>
-        <a className="btn btn--dark" href={CONTACT.instagramUrl} target="_blank" rel="noopener noreferrer">
-          Instagram’da takip edin
-        </a>
-      </div>
-    </section>
-  );
-}
-
 export function Footer() {
   const year = new Date().getFullYear();
   return (
     <footer className="footer">
       <div className="container footer__inner">
         <img src="/assets/sezer-unlu-logo-gold.png" alt="Sezer Ünlü Medya" className="footer__logo" width={1000} height={294} loading="lazy" />
+        <p className="footer__slogan">Sizin Hikâyeniz</p>
         <div className="footer__links">
           <a href={CONTACT.phoneHref}>{CONTACT.phoneDisplay}</a>
           <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
