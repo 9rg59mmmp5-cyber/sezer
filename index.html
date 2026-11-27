@@ -2,26 +2,83 @@
 <html lang="tr">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sezer Ünlü Medya — Dış & İç Çekim Platosu</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Sezer Ünlü Medya — Düğün, Nişan & Plato Fotoğrafçılığı | Safranbolu / Karabük</title>
     <meta
       name="description"
-      content="Sezer Ünlü Medya — Safranbolu / Karabük dış ve iç çekim platosu. 8.000 m² çekim alanı, 40+ konsept sahne ve sinematik düğün hikayeleri."
+      content="Sezer Ünlü Medya: Safranbolu ve Karabük’te profesyonel düğün, nişan, plato ve dış çekim fotoğrafçılığı. Portfolyoyu inceleyin, tarih ve fiyat için WhatsApp’tan yazın: 0536 310 51 34."
     />
-    <meta property="og:title" content="Sezer Ünlü Medya — Dış & İç Çekim Platosu" />
+    <meta name="theme-color" content="#14120f" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:site_name" content="Sezer Ünlü Medya" />
+    <meta property="og:title" content="Sezer Ünlü Medya — Düğün, Nişan & Plato Fotoğrafçılığı" />
     <meta
       property="og:description"
-      content="8.000 m² çekim alanı, 40+ özel sahne ve sinematik düğün fotoğrafçılığı. Premium pakete özel %10 web indirimi."
+      content="Safranbolu / Karabük’te düğün, nişan ve plato çekimleri. Portfolyo, iletişim ve yol tarifi."
     />
+    <meta property="og:image" content="/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- İlk ekran görselini erken yükle (LCP) -->
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      media="(orientation: landscape)"
+      imagesrcset="/photos/plato-ruzgar-degirmeni-1080.webp 1080w, /photos/plato-ruzgar-degirmeni-1600.webp 1600w, /photos/plato-ruzgar-degirmeni-2400.webp 2400w"
+      imagesizes="100vw"
+    />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      media="(orientation: portrait)"
+      imagesrcset="/photos/plato-antik-salon-640.webp 640w, /photos/plato-antik-salon-1080.webp 1080w, /photos/plato-antik-salon-1600.webp 1600w"
+      imagesizes="100vw"
+    />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "Sezer Ünlü Medya",
+        "description": "Düğün, nişan, plato ve dış çekim fotoğrafçılığı",
+        "telephone": "+90 536 310 51 34",
+        "image": "/og-image.jpg",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Yeni Mahalle, Adnan Menderes Bulvarı, Ana İş Merkezi Kat: 1 No: 31",
+          "addressLocality": "Safranbolu",
+          "addressRegion": "Karabük",
+          "addressCountry": "TR"
+        },
+        "sameAs": ["https://www.instagram.com/sezerunlumedya/"]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <p style="padding: 24px; font-family: sans-serif">
+        Sezer Ünlü Medya — Telefon / WhatsApp: <a href="tel:+905363105134">0536 310 51 34</a> · Instagram:
+        <a href="https://www.instagram.com/sezerunlumedya/">@sezerunlumedya</a>
+      </p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
