@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   VARSAYILAN TEMA: Derin Zümrüt & Terracotta Editoryal
+   VARSAYILAN TEMA: Derin Zümrüt & Terracotta Kurumsal Editoryal
    ========================================================================== */
 :root {
   --bg-canvas: #F7F4EE;
@@ -11,15 +11,14 @@
   --bg-dark-elevated: #18352D;
   --accent: #C26D4A;
   --accent-hover: #A85838;
-  --accent-soft: rgba(194, 109, 74, 0.14);
-  --text-primary: #181A18;
-  --text-secondary: #5C615C;
+  --accent-soft: rgba(194, 109, 74, 0.12);
+  --text-primary: #161816;
+  --text-secondary: #565B56;
   --border-subtle: #E2DCD0;
 }
 
 /* ==========================================================================
    ALTERNATİF TEMA 1: Gece Laciverti + Şampanya Gül
-   Kullanmak için yukarıdaki :root bloğunu bununla değiştirin:
    :root {
      --bg-canvas: #F8F6F4;
      --bg-surface: #EFEAE6;
@@ -37,7 +36,6 @@
 
 /* ==========================================================================
    ALTERNATİF TEMA 2: Antrasit + Adaçayı Yeşili
-   Kullanmak için yukarıdaki :root bloğunu bununla değiştirin:
    :root {
      --bg-canvas: #F5F6F3;
      --bg-surface: #E9ECE6;
@@ -54,8 +52,8 @@
    ========================================================================== */
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
 }
 
 html {
@@ -68,14 +66,16 @@ body {
   font-family: var(--font-sans);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 .font-editorial {
   font-family: var(--font-display);
+  letter-spacing: -0.02em;
 }
 
 /* ==========================================================================
-   Infinite Tilted Photo Wall Marquee Animations
+   Subtle Tilted Photo Wall Marquee Animations
    ========================================================================== */
 @keyframes marquee-left {
   0% {
@@ -96,17 +96,17 @@ body {
 }
 
 .animate-marquee-left-slow {
-  animation: marquee-left 34s linear infinite;
+  animation: marquee-left 40s linear infinite;
   will-change: transform;
 }
 
 .animate-marquee-right-slow {
-  animation: marquee-right 30s linear infinite;
+  animation: marquee-right 36s linear infinite;
   will-change: transform;
 }
 
 .animate-marquee-left-slower {
-  animation: marquee-left 38s linear infinite;
+  animation: marquee-left 44s linear infinite;
   will-change: transform;
 }
 
@@ -114,22 +114,36 @@ body {
   animation-play-state: paused;
 }
 
-/* Terracotta CTA subtle outer glow */
+/* Clean corporate button elevation */
 .cta-glow {
-  box-shadow: 0 10px 26px -6px rgba(194, 109, 74, 0.45), 0 0 0 4px rgba(194, 109, 74, 0.12);
+  box-shadow: 0 8px 20px -8px rgba(194, 109, 74, 0.45);
 }
 
 .cta-glow:hover {
-  box-shadow: 0 14px 30px -6px rgba(168, 88, 56, 0.55), 0 0 0 5px rgba(194, 109, 74, 0.18);
+  box-shadow: 0 12px 24px -8px rgba(168, 88, 56, 0.55);
 }
 
-/* Sheen effect for callback button */
 .terracotta-sheen {
-  background: linear-gradient(110deg, #C26D4A 0%, #D98968 38%, #B8613E 70%, #A85838 100%);
+  background: linear-gradient(110deg, #C26D4A 0%, #CC7855 45%, #A85838 100%);
 }
 
 .terracotta-sheen:hover {
-  background: linear-gradient(110deg, #B5603E 0%, #CE7B59 38%, #A85838 70%, #964C2E 100%);
+  background: linear-gradient(110deg, #B5603E 0%, #BF6D4A 45%, #964C2E 100%);
+}
+
+/* Fluid Foreground Lift & Gentle Zoom for Photo Cards */
+.photo-card-fluid {
+  transition:
+    transform 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.photo-img-fluid {
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 
 /* Custom Scrollbar */

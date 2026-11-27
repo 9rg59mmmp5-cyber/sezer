@@ -100,16 +100,11 @@ export function WelcomeModal({ open, onClose, onSelectPremium }: WelcomeModalPro
 
           {/* Inner Double Frame */}
           <div className="rounded-[16px] border border-[var(--accent)]/25 px-6 sm:px-10 py-10 sm:py-12 text-center">
-            <span
-              className="inline-block text-[var(--accent)] text-xl leading-none mb-3"
-              aria-hidden="true"
-            >
-              ✦
-            </span>
-
-            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--text-secondary)] mb-3">
-              {STUDIO_BRAND.fullName}
-            </p>
+            <img
+              src={CONTACT_INFO.logoDark}
+              alt="Sezer Ünlü Medya"
+              className="h-9 w-auto object-contain mx-auto mb-5"
+            />
 
             <h2 className="font-editorial text-3xl sm:text-[42px] font-medium text-[var(--text-primary)] leading-[1.1] mb-5">
               Premium pakete özel{' '}
@@ -974,14 +969,19 @@ export function ContactDwellModal({ open, onClose }: ContactDwellModalProps) {
           <X className="w-5 h-5" />
         </button>
 
-        {/* Brand & Editorial Heading */}
+        {/* Brand Logo & Editorial Heading */}
         <div className="mb-6">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--accent)] mb-2">
-            BİZE ULAŞIN · {STUDIO_BRAND.fullName.toUpperCase()}
+          <img
+            src={CONTACT_INFO.logoDark}
+            alt="Sezer Ünlü Medya"
+            className="h-8 w-auto object-contain mb-4"
+          />
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--accent)] mb-2">
+            BİZE ULAŞIN
           </p>
-          <h2 className="font-editorial text-3xl sm:text-4xl font-medium text-[var(--text-primary)] leading-[1.1] mb-2.5">
+          <h2 className="font-editorial text-3xl font-semibold text-[var(--text-primary)] leading-[1.15] mb-2.5">
             Aklınızda bir soru mu var?{' '}
-            <span className="italic text-[var(--accent)] font-normal">Hemen ulaşın.</span>
+            <span className="italic text-[var(--accent)] font-medium">Hemen ulaşın.</span>
           </h2>
           <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
             Çekim tarihleri, fiyatlar veya stüdyo ziyareti için size en kolay kanaldan hemen yazabilirsiniz.

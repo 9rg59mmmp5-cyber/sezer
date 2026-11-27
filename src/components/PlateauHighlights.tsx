@@ -35,20 +35,20 @@ export default function PlateauHighlights({ onOpenBooking }: PlateauHighlightsPr
           <div className="lg:col-span-6 relative">
             <div className="grid grid-cols-12 gap-4 sm:gap-6 items-start">
               <div className="col-span-7 pt-0 sm:pt-4">
-                <div className="aspect-[3/4] rounded-3xl overflow-hidden shadow-[0_20px_50px_-20px_rgba(15,36,30,0.22)] border border-[var(--border-subtle)]">
+                <div className="photo-card-fluid group relative z-10 hover:z-30 aspect-[3/4] rounded-3xl overflow-hidden shadow-[0_20px_50px_-20px_rgba(15,36,30,0.22)] hover:shadow-[0_32px_64px_-18px_rgba(15,36,30,0.36)] hover:scale-[1.035] hover:-translate-y-1.5 border border-[var(--border-subtle)] hover:border-[var(--accent)]/60">
                   <SafeImage
                     src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=900&q=85"
                     alt="Doğal ışık alan kapalı botanik çekim salonu"
-                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                    className="photo-img-fluid w-full h-full object-cover group-hover:scale-[1.06]"
                   />
                 </div>
               </div>
               <div className="col-span-5 pt-12 sm:pt-20">
-                <div className="aspect-[3/4] rounded-3xl overflow-hidden shadow-[0_20px_50px_-20px_rgba(15,36,30,0.26)] border border-[var(--border-subtle)]">
+                <div className="photo-card-fluid group relative z-10 hover:z-30 aspect-[3/4] rounded-3xl overflow-hidden shadow-[0_20px_50px_-20px_rgba(15,36,30,0.26)] hover:shadow-[0_32px_64px_-18px_rgba(15,36,30,0.38)] hover:scale-[1.04] hover:-translate-y-1.5 border border-[var(--border-subtle)] hover:border-[var(--accent)]/60">
                   <SafeImage
                     src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=900&q=85"
                     alt="Açık hava taş avlu düğün çekimi"
-                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                    className="photo-img-fluid w-full h-full object-cover group-hover:scale-[1.06]"
                   />
                 </div>
                 <p className="mt-4 text-xs text-[var(--text-secondary)] leading-relaxed">

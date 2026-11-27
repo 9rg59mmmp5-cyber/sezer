@@ -21,11 +21,11 @@ export default function HairMakeupShowcase({ onOpenBooking }: HairMakeupShowcase
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
           {/* Left: Editorial Portrait */}
-          <div className="lg:col-span-5 relative min-h-[360px] lg:min-h-[520px]">
+          <div className="lg:col-span-5 relative min-h-[360px] lg:min-h-[520px] overflow-hidden group">
             <SafeImage
               src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?auto=format&fit=crop&w=1000&q=85"
               alt="Platoda profesyonel gelin saç ve makyaj hazırlığı"
-              className="w-full h-full object-cover"
+              className="photo-img-fluid w-full h-full object-cover group-hover:scale-[1.05]"
             />
           </div>
 

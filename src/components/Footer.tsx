@@ -24,8 +24,8 @@ const EXPLORE_LINKS = [
   { label: 'Sahneler', href: '#galeri' },
   { label: 'Paketler', href: '#paketler' },
   { label: 'Saç & Makyaj', href: '#sac-makyaj' },
-  { label: 'Hakkımızda', href: '#hakkimizda' },
   { label: 'Sık Sorular', href: '#sss' },
+  { label: 'İletişim', href: '#iletisim' },
 ];
 
 export default function Footer({
