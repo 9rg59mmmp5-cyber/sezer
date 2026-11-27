@@ -1,6 +1,6 @@
 {
   "contact": {
-    "phone": "0542 429 00 78",
+    "phone": "0542 249 00 78",
     "whatsapp": "0536 310 51 34",
     "whatsappMessage": "Merhaba Sezer Ünlü Medya, çekim tarihleri ve fiyatlar hakkında bilgi almak istiyorum.",
     "instagram": "sezerunlumedya",
@@ -12,7 +12,6 @@
     "mapLng": ""
   },
   "hero": {
-    "eyebrow": "Düğün · Nişan · Plato & Dış Çekim",
     "slogan": "Sizin Hikâyeniz",
     "title": "En özel gününüz, *ömür boyu saklanacak* karelerde.",
     "text": "Kendimize ait konsept platomuzda ve Türkiye’nin her yerinde, sizin istediğiniz mekânda çekiminizi gerçekleştiriyoruz.",
@@ -57,10 +56,22 @@
     "eyebrow": "Süreç",
     "title": "Dört adımda *sorunsuz* bir çekim",
     "items": [
-      { "title": "Tanışalım", "text": "WhatsApp veya telefonla tarihinizi ve hayalinizdeki çekimi konuşalım." },
-      { "title": "Planlayalım", "text": "Mekân, konsept ve saat planını birlikte netleştirip tarihinizi ayıralım." },
-      { "title": "Çekim günü", "text": "Rahat, yönlendirmeli ve keyifli bir çekimle anları doğal hâliyle yakalayalım." },
-      { "title": "Teslim", "text": "Tek tek seçilip renk düzenlemesi yapılmış fotoğraflarınızı teslim edelim." }
+      {
+        "title": "Tanışalım",
+        "text": "WhatsApp veya telefonla tarihinizi ve hayalinizdeki çekimi konuşalım."
+      },
+      {
+        "title": "Planlayalım",
+        "text": "Mekân, konsept ve saat planını birlikte netleştirip tarihinizi ayıralım."
+      },
+      {
+        "title": "Çekim günü",
+        "text": "Rahat, yönlendirmeli ve keyifli bir çekimle anları doğal hâliyle yakalayalım."
+      },
+      {
+        "title": "Teslim",
+        "text": "Tek tek seçilip renk düzenlemesi yapılmış fotoğraflarınızı teslim edelim."
+      }
     ]
   },
   "contactSection": {

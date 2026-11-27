@@ -76,7 +76,6 @@ export default function Header() {
               tabIndex={tab}
               style={{ transitionDelay: open ? `${60 + i * 40}ms` : '0ms' }}
             >
-              <span className="mobile-menu__n">0{i + 1}</span>
               {l.label}
             </a>
           ))}

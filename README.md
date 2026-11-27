@@ -35,11 +35,10 @@ Google Haritalar'da ofisin üzerine basılı tutun, çıkan iki sayıyı (ör. `
 Harita yakın yakınlaştırmayla tam o noktayı gösterir; haritaya dokunan ziyaretçi iPhone'da Apple Haritalar,
 Android'de Google Haritalar navigasyonuyla yönlendirilir.
 
-## Yazı tipi (Denora)
+## Yazı tipleri
 
-Başlıklar **Denora** (Slide Shoot Type) ile gösterilir. Lisanslı font dosyasını
-`public/fonts/denora.woff2` (veya `public/fonts/denora.otf`) olarak ekleyin. Dosya yokken site otomatik olarak
-Bodoni Moda'ya geçer.
+Site geneli **Montserrat** (sade, kurumsal); slogan "Sizin Hikâyeniz" **Great Vibes** el yazısı.
+Değiştirmek için: `src/styles.css` → `--font-display`, `--font-sans`, `--font-script`.
 
 ## SEO
 

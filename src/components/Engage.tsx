@@ -1,9 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { CONTACT, photoBySlug, whatsappUrl } from '../data/site';
+import { CONTACT, CONTENT, whatsappUrl } from '../data/site';
 import { useEscape, useScrollLock } from '../hooks';
-import { ContactActions } from './Contact';
-import Img from './Img';
-import { ChatIcon, CloseIcon, NavIcon, PhoneIcon, PinIcon, WhatsAppIcon } from './Icons';
+import { ChatIcon, CloseIcon, InstagramIcon, NavIcon, PhoneIcon, PinIcon, WhatsAppIcon } from './Icons';
 
 const SEEN_KEY = 'sum_contact_prompt_seen';
 /** Sayfada aktif olarak geçirilen süre (ms) — sekme arka plandayken sayılmaz */
@@ -70,34 +68,49 @@ export function ContactPrompt({ open, onClose }: { open: boolean; onClose: () =>
   }, [open]);
 
   if (!open) return null;
-  const p = photoBySlug('gelin-sutun-buket', 2);
 
+  // Kartvizit tarzı, sade ve kurumsal iletişim kartı
   return (
     <div className="modal" role="dialog" aria-modal="true" aria-labelledby="prompt-title" onClick={onClose}>
-      <div className="modal__card" onClick={(e) => e.stopPropagation()}>
-        <div className="modal__media">
-          <Img photo={p} sizes="(min-width: 760px) 300px, 100vw" />
+      <div className="vcard" onClick={(e) => e.stopPropagation()}>
+        <button ref={closeRef} type="button" className="vcard__close" onClick={onClose} aria-label="Kapat">
+          <CloseIcon size={20} />
+        </button>
+        <img className="vcard__logo" src="/assets/sezer-unlu-logo-white.png" alt="Sezer Ünlü Medya" width={1000} height={294} />
+        <p id="prompt-title" className="vcard__slogan">
+          “{CONTENT.footer.slogan}”
+        </p>
+
+        <div className="vcard__rows">
+          <a className="vcard__row" href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
+            <WhatsAppIcon size={18} />
+            <span>{CONTACT.whatsappDisplay}</span>
+            <small>WhatsApp</small>
+          </a>
+          <a className="vcard__row" href={CONTACT.phoneHref}>
+            <PhoneIcon size={18} />
+            <span>{CONTACT.phoneDisplay}</span>
+            <small>Ara</small>
+          </a>
+          <a className="vcard__row" href={CONTACT.instagramUrl} target="_blank" rel="noopener noreferrer">
+            <InstagramIcon size={18} />
+            <span>{CONTACT.instagramHandle.replace(/^@/, '')}</span>
+            <small>Instagram</small>
+          </a>
+          <a className="vcard__row vcard__row--address" href="#yol-tarifi" onClick={onClose}>
+            <PinIcon size={18} />
+            <span>
+              {CONTACT.addressLines.map((l) => (
+                <span key={l}>{l}</span>
+              ))}
+            </span>
+            <small>Konum</small>
+          </a>
         </div>
-        <div className="modal__body">
-          <button ref={closeRef} type="button" className="modal__close" onClick={onClose} aria-label="Kapat">
-            <CloseIcon size={22} />
-          </button>
-          <p className="eyebrow">Beğendiniz mi?</p>
-          <h2 id="prompt-title" className="modal__title">
-            Sıradaki hikâye <em>sizinki olsun</em>
-          </h2>
-          <p className="modal__text">Tarih ve fiyat bilgisi için tek dokunuşla ulaşın.</p>
 
-          <ContactActions compact onNavigate={onClose} />
-
-          <p className="modal__address">
-            <PinIcon size={16} /> {CONTACT.addressFull}
-          </p>
-
-          <button type="button" className="modal__continue" onClick={onClose}>
-            Siteyi gezmeye devam et →
-          </button>
-        </div>
+        <button type="button" className="vcard__continue" onClick={onClose}>
+          Siteyi gezmeye devam et
+        </button>
       </div>
     </div>
   );
