@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   VARSAYILAN TEMA: Derin Zümrüt & Terracotta Editoryal
+   ========================================================================== */
+:root {
+  --bg-canvas: #F7F4EE;
+  --bg-surface: #EFEAE0;
+  --bg-card: #FFFFFF;
+  --bg-dark: #0F241E;
+  --bg-dark-elevated: #18352D;
+  --accent: #C26D4A;
+  --accent-hover: #A85838;
+  --accent-soft: rgba(194, 109, 74, 0.14);
+  --text-primary: #181A18;
+  --text-secondary: #5C615C;
+  --border-subtle: #E2DCD0;
+}
+
+/* ==========================================================================
+   ALTERNATİF TEMA 1: Gece Laciverti + Şampanya Gül
+   Kullanmak için yukarıdaki :root bloğunu bununla değiştirin:
+   :root {
+     --bg-canvas: #F8F6F4;
+     --bg-surface: #EFEAE6;
+     --bg-card: #FFFFFF;
+     --bg-dark: #101A2C;
+     --bg-dark-elevated: #1B2942;
+     --accent: #C7827B;
+     --accent-hover: #AD6B64;
+     --accent-soft: rgba(199, 130, 123, 0.15);
+     --text-primary: #151922;
+     --text-secondary: #5B6270;
+     --border-subtle: #E4DDD8;
+   }
+   ========================================================================== */
+
+/* ==========================================================================
+   ALTERNATİF TEMA 2: Antrasit + Adaçayı Yeşili
+   Kullanmak için yukarıdaki :root bloğunu bununla değiştirin:
+   :root {
+     --bg-canvas: #F5F6F3;
+     --bg-surface: #E9ECE6;
+     --bg-card: #FFFFFF;
+     --bg-dark: #1C1F1D;
+     --bg-dark-elevated: #282D2A;
+     --accent: #6E8B74;
+     --accent-hover: #58725E;
+     --accent-soft: rgba(110, 139, 116, 0.16);
+     --text-primary: #1A1C1B;
+     --text-secondary: #59605B;
+     --border-subtle: #DCE0D8;
+   }
+   ========================================================================== */
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-editorial {
+  font-family: var(--font-display);
+}
+
+/* ==========================================================================
+   Infinite Tilted Photo Wall Marquee Animations
+   ========================================================================== */
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee-left-slow {
+  animation: marquee-left 34s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-right-slow {
+  animation: marquee-right 30s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-left-slower {
+  animation: marquee-left 38s linear infinite;
+  will-change: transform;
+}
+
+.photo-wall-group:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Terracotta CTA subtle outer glow */
+.cta-glow {
+  box-shadow: 0 10px 26px -6px rgba(194, 109, 74, 0.45), 0 0 0 4px rgba(194, 109, 74, 0.12);
+}
+
+.cta-glow:hover {
+  box-shadow: 0 14px 30px -6px rgba(168, 88, 56, 0.55), 0 0 0 5px rgba(194, 109, 74, 0.18);
+}
+
+/* Sheen effect for callback button */
+.terracotta-sheen {
+  background: linear-gradient(110deg, #C26D4A 0%, #D98968 38%, #B8613E 70%, #A85838 100%);
+}
+
+.terracotta-sheen:hover {
+  background: linear-gradient(110deg, #B5603E 0%, #CE7B59 38%, #A85838 70%, #964C2E 100%);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CFC7B8;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-marquee-left-slow,
+  .animate-marquee-right-slow,
+  .animate-marquee-left-slower {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
